@@ -1,0 +1,129 @@
+[
+  {
+    "key": "hub",
+    "label": "Жизненные сценарии",
+    "sources": [
+      {
+        "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/kogda-sport-norma-zhizni-kak-rossiyan-motiviruyut-zanimatsya-fizkulturoy/",
+        "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/798/1jxn5bb4nj88dcgs45c65msleg4qnhm2.jpg",
+        "title": "Когда спорт — норма жизни: как россиян мотивируют заниматься физкультурой",
+        "kind": "Фотография",
+        "credit": ""
+      },
+      {
+        "title": "«Папа может»: в России впервые отмечают День отца",
+        "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/papa-mozhet-v-rossii-vpervye-otmechayut-den-ottsa/",
+        "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/95e/95eee3a321ea3e9697162e4322fd2d11.mp4",
+        "kind": "Видео"
+      },
+      {
+        "title": "«Покоренные Дальним» и покорившие его: как меняет жизнь людей переезд в ДФО",
+        "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/pokorennye-dalnim-i-pokorivshie-ego-kak-menyaet-zhizn-lyudey-pereezd-v-dfo/",
+        "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/0b6/c6la1z747et1u10zzmbwe5cm5h8vroxn.mp4",
+        "kind": "Видео"
+      }
+    ]
+  },
+  {
+    "key": "community",
+    "label": "Помощь людям, экология и поездки по России",
+    "sources": [
+      {
+        "title": "Держит ухо востро: корги устроился на работу в аэропорт Благовещенска",
+        "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/derzhit-ukho-vostro-korgi-ustroilsya-na-rabotu-v-aeroport-blagoveshchenska/",
+        "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/d29/3vn5pu321oukss5t708gexjvx8vt23ut.mp4",
+        "kind": "Видео"
+      }
+    ]
+  },
+  {
+    "key": "education",
+    "label": "Образование и начало карьеры",
+    "sources": [
+      {
+        "title": "«Урок цифры»: российских школьников погружают в мир IT",
+        "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/urok-tsifry-rossiyskikh-shkolnikov-pogruzhayut-v-mir-it/",
+        "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/7fe/gdab7cp9egi6h40gls8t7z268b7sf4xy.mp4",
+        "kind": "Видео"
+      }
+    ]
+  },
+  {
+    "key": "sport",
+    "label": "Спорт и активная жизнь",
+    "sources": [
+      {
+        "title": "Бодрость духа, грация и пластика: комплекс ГТО отмечает 90-летний юбилей",
+        "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/bodrost-dukha-gratsiya-i-plastika-kompleks-gto-otmechaet-90-letniy-yubiley/",
+        "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/b5c/b5cce138d7440f8128592787cd3a4aff.mp4",
+        "kind": "Видео"
+      }
+    ]
+  },
+  {
+    "key": "family",
+    "label": "Семья и дети",
+    "sources": [
+      {
+        "title": "В помощь маме и папе: как нацпроект «Демография» позволит найти проверенную няню",
+        "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/v-pomoshch-mame-i-pape-kak-natsproekt-demografiya-pomogaet-nayti-proverennuyu-nyanyu/",
+        "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/2c2/2c22efc877c4b788ec4afa3ff74e79f2.mp4",
+        "kind": "Видео"
+      },
+      {
+        "title": "Мамин помощник: как подольские психологи помогают родителям поладить с детьми",
+        "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/mamin-pomoshchnik-kak-podolskie-psikhologi-pomogayut-roditelyam-poladit-s-detmi/",
+        "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/d88/d880a0a87a1a70630f6aa80fc62e5bb4.mp4",
+        "kind": "Видео"
+      }
+    ]
+  },
+  {
+    "key": "business",
+    "label": "Создание и развитие бизнеса",
+    "sources": [
+      {
+        "title": "Как подмосковная фабрика стала производить больше мебели за меньшее время",
+        "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/kak-podmoskovnaya-fabrika-stala-proizvodit-bolshe-mebeli-za-menshee-vremya/",
+        "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/574/5743773c5611713192c4f0f17a8062a9.mp4",
+        "kind": "Видео"
+      }
+    ]
+  },
+  {
+    "key": "older-age",
+    "label": "Занятия и поддержка в старшем возрасте",
+    "sources": [
+      {
+        "title": "Мячу все возрасты покорны: как сквош помогает россиянам оставаться здоровыми",
+        "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/myachu-vse-vozrasty-pokorny-kak-skvosh-pomogaet-rossiyanam-ostavatsya-zdorovymi/",
+        "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/ef9/ef946a78b855489900c7478f46ef02be.mp4",
+        "kind": "Видео"
+      }
+    ]
+  },
+  {
+    "key": "health",
+    "label": "Здоровье и восстановление",
+    "sources": [
+      {
+        "title": "Доступная помощь: поликлиника в Одинцове получила новое медицинское оборудование",
+        "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/dostupnaya-pomoshch-poliklinika-v-odintsove-poluchila-novoe-meditsinskoe-oborudovanie-/",
+        "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/f76/f7674ea8c0d131a074902f995ae189a6.mp4",
+        "kind": "Видео"
+      }
+    ]
+  },
+  {
+    "key": "work",
+    "label": "Работа и подработка",
+    "sources": [
+      {
+        "title": "Мягкий подход к народным промыслам: как студенты делали изображения из ваты",
+        "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/myagkiy-podkhod-k-narodnym-promyslam-kak-studenty-delali-izobrazheniya-iz-vaty/",
+        "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/1a4/80d9yfwev2f8yw6mp17x4tstqqoguec6.mp4",
+        "kind": "Видео"
+      }
+    ]
+  }
+]

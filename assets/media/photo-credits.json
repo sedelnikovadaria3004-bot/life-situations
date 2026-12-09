@@ -1,0 +1,926 @@
+[
+  {
+    "key": "work/job-search",
+    "label": "Ищу работу",
+    "section": "Работа и подработка",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/v-rezhime-odnogo-okna-kak-v-kadrovykh-tsentrakh-pomogayut-nayti-rabotu/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/webp/780/wx2a72gxc45iv47gt2ngdlip0toyp1fu.webp",
+    "title": "В режиме одного окна: как в кадровых центрах помогают найти работу",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1279
+    ],
+    "size": [
+      1920,
+      1279
+    ],
+    "file": "topics/work/job-search.webp",
+    "dimensions": [
+      1920,
+      1279
+    ]
+  },
+  {
+    "key": "work/part-time",
+    "label": "Ищу подработку",
+    "section": "Работа и подработка",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/shag-k-uspeshnoy-karere-startuet-vserossiyskaya-yarmarka-trudoustroystva/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/6bb/iodz0vw1i6oj039s19b2o8eji2nohq64.jpg",
+    "title": "Шаг к успешной карьере: стартует Всероссийская ярмарка трудоустройства",
+    "credit": "Кадровый центр Липецкой области",
+    "sourceSize": [
+      1920,
+      1235
+    ],
+    "size": [
+      1920,
+      1235
+    ],
+    "file": "topics/work/part-time.webp",
+    "dimensions": [
+      1920,
+      1235
+    ]
+  },
+  {
+    "key": "work/relocation",
+    "label": "Переезжаю ради работы",
+    "section": "Работа и подработка",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/v-liskakh-voronezhskoy-oblasti-vracham-vruchili-klyuchi-ot-novykh-kvartir/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/bc1/byl0xb716ctloh2i3clubbefq2f3pwbd.jpg",
+    "title": "В Лисках Воронежской области врачам вручили ключи от новых квартир",
+    "credit": "Олег Елков/ТАСС",
+    "sourceSize": [
+      1920,
+      1148
+    ],
+    "size": [
+      1920,
+      1148
+    ],
+    "file": "topics/work/relocation.webp",
+    "dimensions": [
+      1920,
+      1148
+    ]
+  },
+  {
+    "key": "work/qualifications",
+    "label": "Подтверждаю квалификацию",
+    "section": "Работа и подработка",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/podtverdit-professionalizm-zachem-nuzhna-nezavisimaya-otsenka-kvalifikatsii/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/webp/3b6/ky35zlf6lag0zmzetltt8qpcs69u7jig.webp",
+    "title": "Подтвердить профессионализм: зачем нужна независимая оценка квалификации",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1279
+    ],
+    "size": [
+      1920,
+      1279
+    ],
+    "file": "topics/work/qualifications.webp",
+    "dimensions": [
+      1920,
+      1279
+    ]
+  },
+  {
+    "key": "work/career-growth",
+    "label": "Расту в профессии",
+    "section": "Работа и подработка",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/vse-na-svoikh-mestakh-kak-privlech-sotrudnikov-na-predpriyatiya/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/332/e02qavhkjyb25y88el92a9pag2o277m6.jpg",
+    "title": "Все на своих местах: как привлечь сотрудников на предприятия",
+    "credit": "Кадровые центры \"Работа России\"",
+    "sourceSize": [
+      1920,
+      1236
+    ],
+    "size": [
+      1920,
+      1236
+    ],
+    "file": "topics/work/career-growth.webp",
+    "dimensions": [
+      1920,
+      1236
+    ]
+  },
+  {
+    "key": "community/help-people",
+    "label": "Помогаю людям",
+    "section": "Помощь людям, экология и поездки по России",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/dobro-dlya-vsekh-darom-vklad-volonterov-v-razvitie-rossii/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/550/msm5vaigyf6qy5yasvck0gibnz9nxd1p.jpg",
+    "title": "Добро для всех, даром: вклад волонтеров в развитие России",
+    "credit": "Сергей Карпухин/ТАСС",
+    "sourceSize": [
+      1920,
+      1281
+    ],
+    "size": [
+      1920,
+      1281
+    ],
+    "file": "topics/community/help-people.webp",
+    "dimensions": [
+      1920,
+      1281
+    ]
+  },
+  {
+    "key": "community/recycling",
+    "label": "Сдаю вторсырьё",
+    "section": "Помощь людям, экология и поездки по России",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/zadacha-s-tetrapakom-kak-organizovana-pererabotka-slozhnoy-upakovki-v-rossii/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/075/lhyqwit99oa92p4fyy5905zsnpj63q87.jpg",
+    "title": "Задача с тетрапаком: как организована переработка сложной упаковки в России",
+    "credit": "Михаил Терещенко/ТАСС",
+    "sourceSize": [
+      1920,
+      1280
+    ],
+    "size": [
+      1920,
+      1280
+    ],
+    "file": "topics/community/recycling.webp",
+    "dimensions": [
+      1920,
+      1280
+    ]
+  },
+  {
+    "key": "community/city-projects",
+    "label": "Благоустраиваю город",
+    "section": "Помощь людям, экология и поездки по России",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/vmeste-mozhem-vse-kak-gorozhane-pomogayut-preobrazit-rodnye-ulitsy/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/379/4haqedffl2wf6ycuqzi0gwb8md0jq5yz.jpg",
+    "title": "Вместе можем все: как горожане помогают преобразить родные улицы",
+    "credit": "Эрик Романенко/ТАСС",
+    "sourceSize": [
+      1920,
+      1281
+    ],
+    "size": [
+      1920,
+      1281
+    ],
+    "file": "topics/community/city-projects.webp",
+    "dimensions": [
+      1920,
+      1281
+    ]
+  },
+  {
+    "key": "community/education-events",
+    "label": "Делюсь знаниями",
+    "section": "Помощь людям, экология и поездки по России",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/irkutskiy-institut-khimii-imeni-favorskogo-provel-proforientatsionnye-vstrechi/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/e7b/wqstnqd33ddwwcojqx2pbjn66p9dc8y7.jpg",
+    "title": "Иркутский институт химии имени Фаворского провел профориентационные встречи",
+    "credit": "МИНИСТЕРСТВО ЭКОНОМИЧЕСКОГО РАЗВИТИЯ И ПРОМЫШЛЕННОСТИ ИРКУТСКОЙ ОБЛАСТИ",
+    "sourceSize": [
+      1920,
+      1149
+    ],
+    "size": [
+      1920,
+      1149
+    ],
+    "file": "topics/community/education-events.webp",
+    "dimensions": [
+      1920,
+      1149
+    ]
+  },
+  {
+    "key": "community/travel",
+    "label": "Путешествую по России",
+    "section": "Помощь людям, экология и поездки по России",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/severnoe-siyanie-i-polety-nad-sklonami-kuda-poekhat-na-otdykh-s-semey/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/1c5/qm2lhec1b8zdh0m6r66stfb09gdk62ki.jpg",
+    "title": "Северное сияние и полеты над склонами: куда поехать на отдых с семьей",
+    "credit": "Лев Федосеев/ТАСС",
+    "sourceSize": [
+      1920,
+      1159
+    ],
+    "size": [
+      1920,
+      1159
+    ],
+    "file": "topics/community/travel.webp",
+    "dimensions": [
+      1920,
+      1159
+    ]
+  },
+  {
+    "key": "education/admission",
+    "label": "Выбираю, куда поступить",
+    "section": "Образование и начало карьеры",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/tsifrovye-pomoshchniki-kak-studenty-postupayut-v-vuzy-v-rezhime-onlayn/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/webp/045/mog2khyrvo56czu6rn0n1pgpud5plgl2.webp",
+    "title": "Цифровые помощники: как студенты поступают в вузы в режиме онлайн",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1278
+    ],
+    "size": [
+      1920,
+      1278
+    ],
+    "file": "topics/education/admission.webp",
+    "dimensions": [
+      1920,
+      1278
+    ]
+  },
+  {
+    "key": "education/skills",
+    "label": "Осваиваю профессию",
+    "section": "Образование и начало карьеры",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/vybiray-kolledzh-kak-professionalitet-povyshaet-prestizh-rabochikh-professiy/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/webp/1da/kwb1snys52ar3sk0zoe8vz5d3mui6cc4.webp",
+    "title": "Выбирай колледж: как «Профессионалитет» повышает престиж рабочих профессий",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1149
+    ],
+    "size": [
+      1920,
+      1149
+    ],
+    "file": "topics/education/skills.webp",
+    "dimensions": [
+      1920,
+      1149
+    ]
+  },
+  {
+    "key": "education/science-media",
+    "label": "Исследую и создаю",
+    "section": "Образование и начало карьеры",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/innovatsii-ot-molodykh-kak-universitetskie-razrabotki-menyayut-meditsinu/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/2b2/a506buvdg146l2z5iawd8y1sr25pp8ts.jpg",
+    "title": "Инновации от молодых: как университетские разработки меняют медицину",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1087
+    ],
+    "size": [
+      1920,
+      1087
+    ],
+    "file": "topics/education/science-media.webp",
+    "dimensions": [
+      1920,
+      1087
+    ]
+  },
+  {
+    "key": "education/competitions",
+    "label": "Участвую в конкурсах",
+    "section": "Образование и начало карьеры",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/vremya-sdelat-khod-kak-uchastniki-molodezhnykh-proektov-uchatsya-byt-liderami/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/edc/ne46yxig27y1mye6h333b27k425k8zzj.jpg",
+    "title": "Время сделать ход: как участники молодежных проектов учатся быть лидерами",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1080
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "file": "topics/education/competitions.webp",
+    "dimensions": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "education/student-life",
+    "label": "Обустраиваю студенческую жизнь",
+    "section": "Образование и начало карьеры",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/komfortnaya-ucheba-v-shagovoy-dostupnosti-kak-vuzy-razvivayut-kampusy/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/4fb/340kk47pgdmaez50nih4zslo2x8oodj4.jpg",
+    "title": "Комфортная учеба в шаговой доступности: как вузы развивают кампусы",
+    "credit": "Сергей Булкин/ТАСС",
+    "sourceSize": [
+      1920,
+      1150
+    ],
+    "size": [
+      1920,
+      1150
+    ],
+    "file": "topics/education/student-life.webp",
+    "dimensions": [
+      1920,
+      1150
+    ]
+  },
+  {
+    "key": "sport/self",
+    "label": "Тренируюсь самостоятельно",
+    "section": "Спорт и активная жизнь",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/kogda-sport-norma-zhizni-kak-rossiyan-motiviruyut-zanimatsya-fizkulturoy/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/798/1jxn5bb4nj88dcgs45c65msleg4qnhm2.jpg",
+    "title": "Когда спорт — норма жизни: как россиян мотивируют заниматься физкультурой",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1280
+    ],
+    "size": [
+      1920,
+      1280
+    ],
+    "file": "topics/sport/self.webp",
+    "dimensions": [
+      1920,
+      1280
+    ]
+  },
+  {
+    "key": "sport/kids-activities",
+    "label": "Выбираю спорт ребёнку",
+    "section": "Спорт и активная жизнь",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/navstrechu-rekordam-kak-v-rossii-razvivayut-detskiy-i-yunosheskiy-sport/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/webp/230/6se3rj5prrhz9l4nw5mzyxxy0y4gst2n.webp",
+    "title": "Навстречу рекордам: как в России развивают детский и юношеский спорт",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1280
+    ],
+    "size": [
+      1920,
+      1280
+    ],
+    "file": "topics/sport/kids-activities.webp",
+    "dimensions": [
+      1920,
+      1280
+    ]
+  },
+  {
+    "key": "sport/gto-events",
+    "label": "Готовлюсь к стартам",
+    "section": "Спорт и активная жизнь",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/ot-malyshey-do-chempionov-kak-kross-natsii-obedinyaet-rossiyan/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/aad/ht4lltjsf3n793ttzm7vfv1o5qoqahrz.jpg",
+    "title": "От малышей до чемпионов: как «Кросс нации» объединяет россиян",
+    "credit": "Министерство спорта Свердловской области",
+    "sourceSize": [
+      1920,
+      1150
+    ],
+    "size": [
+      1920,
+      1150
+    ],
+    "file": "topics/sport/gto-events.webp",
+    "dimensions": [
+      1920,
+      1150
+    ]
+  },
+  {
+    "key": "sport/club-project",
+    "label": "Запускаю спортивный проект",
+    "section": "Спорт и активная жизнь",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/proyavi-sebya-konkurs-sportivnykh-proektov-ty-v-igre-zhdet-uchastnikov/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/5d4/30hu2rsqhsflnqk7nka92pilr7dbnnwd.jpg",
+    "title": "Прояви себя: конкурс спортивных проектов «Ты в игре‎»‎ ждет участников‎",
+    "credit": "Фотоагентство КХЛ",
+    "sourceSize": [
+      1920,
+      1080
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "file": "topics/sport/club-project.webp",
+    "dimensions": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "family/pregnancy",
+    "label": "Готовлюсь к рождению ребёнка",
+    "section": "Семья и дети",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/velikoknyazheskiy-roddom-o-podderzhke-mam-ranshe-i-seychas/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/79c/3ct05e23w20hq2dl8u1xm1o0wok9ius5.jpg",
+    "title": "Великокняжеский роддом: о поддержке мам раньше и сейчас",
+    "credit": "Гавриил Григоров/ТАСС",
+    "sourceSize": [
+      1920,
+      1150
+    ],
+    "size": [
+      1920,
+      1150
+    ],
+    "file": "topics/family/pregnancy.webp",
+    "dimensions": [
+      1920,
+      1150
+    ]
+  },
+  {
+    "key": "family/benefits",
+    "label": "Оформляю детские выплаты",
+    "section": "Семья и дети",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/bolshe-chem-posobie-kak-gosudarstvo-pomogaet-semyam-s-detmi/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/c2b/o171yohelqmuns874y5t2bgxpcrsv8u9.jpg",
+    "title": "Больше чем пособие: как государство помогает семьям с детьми",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1280
+    ],
+    "size": [
+      1920,
+      1280
+    ],
+    "file": "topics/family/benefits.webp",
+    "dimensions": [
+      1920,
+      1280
+    ]
+  },
+  {
+    "key": "family/housing",
+    "label": "Ищу жильё с господдержкой",
+    "section": "Семья и дети",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/dom-pod-klyuch-kak-lgotnye-programmy-pomogayut-rossiyanam-v-pokupke-zhilya/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/f1a/34dxpph0usqu6iruhlg9ed4c0c9i0i5g.jpg",
+    "title": "Дом под ключ: как льготные программы помогают россиянам в покупке жилья",
+    "credit": "Юрий Смитюк/ТАСС",
+    "sourceSize": [
+      1920,
+      1222
+    ],
+    "size": [
+      1920,
+      1222
+    ],
+    "file": "topics/family/housing.webp",
+    "dimensions": [
+      1920,
+      1222
+    ]
+  },
+  {
+    "key": "family/child-development",
+    "label": "Занимаюсь с ребёнком",
+    "section": "Семья и дети",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/poka-roditeli-na-lektsii-kak-v-vuzakh-zabotyatsya-o-molodykh-semyakh-s-detmi/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/webp/03a/5r2ozgevpfkalkv8bozyhztozmitlxc0.webp",
+    "title": "Пока родители на лекции: как в вузах заботятся о молодых семьях с детьми",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1280
+    ],
+    "size": [
+      1920,
+      1280
+    ],
+    "file": "topics/family/child-development.webp",
+    "dimensions": [
+      1920,
+      1280
+    ]
+  },
+  {
+    "key": "family/daily-life",
+    "label": "Обустраиваю быт с ребёнком",
+    "section": "Семья и дети",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/chetyrezhdy-papa-sekrety-vospitaniya-ot-luchshego-ottsa-goda/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/8f1/bhg3q8i4xi3xmch20y2y2hf07qrtcmpm.jpg",
+    "title": "Четырежды папа: секреты воспитания от лучшего отца года",
+    "credit": " Виталий Аньков / РИА Новости",
+    "sourceSize": [
+      1920,
+      1314
+    ],
+    "size": [
+      1920,
+      1314
+    ],
+    "file": "topics/family/daily-life.webp",
+    "dimensions": [
+      1920,
+      1314
+    ]
+  },
+  {
+    "key": "family/savings",
+    "label": "Коплю и страхую",
+    "section": "Семья и дети",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/novyy-sposob-kopit-kak-ustroena-programma-dolgosrochnykh-sberezheniy/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/webp/9d1/qb7agvxv3e9w83cssf1o1i3j89aed6ma.webp",
+    "title": "Новый способ копить: как устроена программа долгосрочных сбережений",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      880
+    ],
+    "size": [
+      1920,
+      880
+    ],
+    "file": "topics/family/savings.webp",
+    "dimensions": [
+      1920,
+      880
+    ]
+  },
+  {
+    "key": "business/start",
+    "label": "Запускаю своё дело",
+    "section": "Создание и развитие бизнеса",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/zagladit-shramy-chto-pridumala-finalistka-konkursa-mama-predprinimatel/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/a63/f7d3a7di8jz2qdfo80cuy0mx6gl271hj.jpg",
+    "title": "Загладить шрамы: что придумала финалистка конкурса «Мама-предприниматель»",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1080
+    ],
+    "size": [
+      1920,
+      1080
+    ],
+    "file": "topics/business/start.webp",
+    "dimensions": [
+      1920,
+      1080
+    ]
+  },
+  {
+    "key": "business/equipment",
+    "label": "Покупаю оборудование",
+    "section": "Создание и развитие бизнеса",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/mashiny-dlya-promyshlennosti-kto-pobedil-v-konkurse-razvitie-stankostroenie/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/4c9/ap16v19103xqj1shro48y4nb2uvxbvuu.jpg",
+    "title": "Машины для промышленности: кто победил в конкурсе «Развитие-Станкостроение»",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1003
+    ],
+    "size": [
+      1920,
+      1003
+    ],
+    "file": "topics/business/equipment.webp",
+    "dimensions": [
+      1920,
+      1003
+    ]
+  },
+  {
+    "key": "business/funding",
+    "label": "Ищу финансирование",
+    "section": "Создание и развитие бизнеса",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/samozanyatym-ivanovskoy-oblasti-rasskazhut-o-sotsialnom-kontrakte/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/df5/zo6ol387q98zkl1h9rbol06t423ya2iw.jpg",
+    "title": "Самозанятым Ивановской области расскажут о социальном контракте",
+    "credit": "Мой бизнес",
+    "sourceSize": [
+      1920,
+      1128
+    ],
+    "size": [
+      1920,
+      1128
+    ],
+    "file": "topics/business/funding.webp",
+    "dimensions": [
+      1920,
+      1128
+    ]
+  },
+  {
+    "key": "business/services",
+    "label": "Ищу сервисы и льготы",
+    "section": "Создание и развитие бизнеса",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/podderzhat-i-priumnozhit-kak-onlayn-servisy-pomogayut-razvivat-biznes-v-rf/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/def/hx7qt07l2fpgq8heun23yjhltxfexdh9.jpg",
+    "title": "Поддержать и приумножить: как онлайн-сервисы помогают развивать бизнес в РФ",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1148
+    ],
+    "size": [
+      1920,
+      1148
+    ],
+    "file": "topics/business/services.webp",
+    "dimensions": [
+      1920,
+      1148
+    ]
+  },
+  {
+    "key": "business/procurement",
+    "label": "Участвую в закупках",
+    "section": "Создание и развитие бизнеса",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/predpriyatie-iz-dagestana-salavatsteklo-kaspiy-rasshirit-proizvodstvo/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/webp/b8f/w9k4wcnpi5fu5zu1ug22cwt9161v4ify.webp",
+    "title": "Предприятие из Дагестана «Салаватстекло Каспий» расширит производство",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1280
+    ],
+    "size": [
+      1920,
+      1280
+    ],
+    "file": "topics/business/procurement.webp",
+    "dimensions": [
+      1920,
+      1280
+    ]
+  },
+  {
+    "key": "business/productivity",
+    "label": "Повышаю эффективность бизнеса",
+    "section": "Создание и развитие бизнеса",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/tekhnologii-budushchego-kak-robotiziruyut-i-uluchshayut-sklady-v-rossii/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/webp/98e/pss4l9g443mmrt5ccdx9p5yiyvhdab6u.webp",
+    "title": "Технологии будущего: как роботизируют и улучшают склады в России",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1214
+    ],
+    "size": [
+      1920,
+      1214
+    ],
+    "file": "topics/business/productivity.webp",
+    "dimensions": [
+      1920,
+      1214
+    ]
+  },
+  {
+    "key": "business/export",
+    "label": "Выхожу на экспорт",
+    "section": "Создание и развитие бизнеса",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/eksport-vysshikh-dostizheniy-kak-natsproekt-dal-biznesu-vykhod-na-vneshniy-rynok/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/51d/qlls12pjzqjwgn433sjf6aa52pa92bwp.jpg",
+    "title": "Экспорт высших достижений: как нацпроект дал бизнесу выход на внешний рынок",
+    "credit": "Александр Манзюк/ТАСС",
+    "sourceSize": [
+      1920,
+      1150
+    ],
+    "size": [
+      1920,
+      1150
+    ],
+    "file": "topics/business/export.webp",
+    "dimensions": [
+      1920,
+      1150
+    ]
+  },
+  {
+    "key": "older-age/activities",
+    "label": "Остаюсь активным",
+    "section": "Занятия и поддержка в старшем возрасте",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/ot-salsy-do-aykido-kak-zhiteli-rossii-prodlevayut-aktivnoe-dolgoletie/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/7cd/r1f1z4sqj3xag7dsmt9c30dpvpimabtc.jpg",
+    "title": "От сальсы до айкидо: как жители России продлевают активное долголетие",
+    "credit": "Андрей Самсонов/ТАСС",
+    "sourceSize": [
+      1920,
+      1044
+    ],
+    "size": [
+      1920,
+      1044
+    ],
+    "file": "topics/older-age/activities.webp",
+    "dimensions": [
+      1920,
+      1044
+    ]
+  },
+  {
+    "key": "older-age/learning",
+    "label": "Учусь и отдыхаю",
+    "section": "Занятия и поддержка в старшем возрасте",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/novye-knigi-vr-shlemy-i-3d-printery-kak-v-rossii-moderniziruyut-biblioteki/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/7f1/gs9p9r55w3dzwwnd932wrsi9tmn8qpfc.jpg",
+    "title": "Новые книги, VR-шлемы и 3D-принтеры: как в России модернизируют библиотеки",
+    "credit": "Библиотека им. М. Горького МБУК города Бузулука «Городская централизованная библиотечная система»",
+    "sourceSize": [
+      1920,
+      1277
+    ],
+    "size": [
+      1920,
+      1277
+    ],
+    "file": "topics/older-age/learning.webp",
+    "dimensions": [
+      1920,
+      1277
+    ]
+  },
+  {
+    "key": "older-age/digital",
+    "label": "Осваиваю цифровые сервисы",
+    "section": "Занятия и поддержка в старшем возрасте",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/na-gosuslugakh-poyavilis-chetyre-novye-zhiznennye-situatsii/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/9c1/fx7w9pycuc88ia63la06whw8ufvypgr1.jpg",
+    "title": "На «Госуслугах» появились четыре новые «жизненные ситуации»",
+    "credit": "Михаил Гренщиков/РБК/ТАСС",
+    "sourceSize": [
+      1920,
+      1281
+    ],
+    "size": [
+      1920,
+      1281
+    ],
+    "file": "topics/older-age/digital.webp",
+    "dimensions": [
+      1920,
+      1281
+    ]
+  },
+  {
+    "key": "older-age/checkups",
+    "label": "Слежу за здоровьем",
+    "section": "Занятия и поддержка в старшем возрасте",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/vydelit-den-na-zabotu-o-sebe-rossiyan-priglashayut-na-dispanserizatsiyu/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/a02/uh3jrdplfosa054y0aiu0s2dut09y9qa.jpg",
+    "title": "Выделить день на заботу о себе: россиян приглашают на диспансеризацию",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1280
+    ],
+    "size": [
+      1920,
+      1280
+    ],
+    "file": "topics/older-age/checkups.webp",
+    "dimensions": [
+      1920,
+      1280
+    ]
+  },
+  {
+    "key": "older-age/care",
+    "label": "Организую уход",
+    "section": "Занятия и поддержка в старшем возрасте",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/onkologi-proveli-vyezdnoy-priem-v-gorode-polysaeve-kuzbassa/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/815/obyzdmrtsy8yi1gt86moiemyv5sds4pi.jpg",
+    "title": "Онкологи провели выездной прием в городе Полысаеве Кузбасса",
+    "credit": "ГОСУДАРСТВЕННОЕ АУ ЗДРАВООХРАНЕНИЯ КУЗБАССКИЙ ОБЛАСТНОЙ МЕДИЦИНСКИЙ ИНФОРМАЦИОННО-АНАЛИТИЧЕСКИЙ ЦЕНТР ИМЕНИ ЗЕЛЬКОВИЧА РОМАНА МОИСЕЕВИЧА",
+    "sourceSize": [
+      1920,
+      1149
+    ],
+    "size": [
+      1920,
+      1149
+    ],
+    "file": "topics/older-age/care.webp",
+    "dimensions": [
+      1920,
+      1149
+    ]
+  },
+  {
+    "key": "health/checkups",
+    "label": "Прохожу обследование",
+    "section": "Здоровье и восстановление",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/serdtse-pod-zashchitoy-kak-diagnostika-i-novye-tekhnologii-spasayut-zhizni/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/814/jrhoranz3io04x3b4a7eumhw3tvpcopx.jpg",
+    "title": "Сердце под защитой: как диагностика и новые технологии спасают жизни",
+    "credit": "Кирилл Кухмарь/ТАСС",
+    "sourceSize": [
+      1920,
+      1043
+    ],
+    "size": [
+      1920,
+      1043
+    ],
+    "file": "topics/health/checkups.webp",
+    "dimensions": [
+      1920,
+      1043
+    ]
+  },
+  {
+    "key": "health/nearby",
+    "label": "Ищу помощь поблизости",
+    "section": "Здоровье и восстановление",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/vse-nachinaetsya-s-feldshera-kak-v-rossiyskoy-glubinke-razvivayut-meditsinu/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/72e/n6rfqcit8vt5iix7cpod9rcwbdg87y4m.jpg",
+    "title": "Все начинается с фельдшера: как в российской глубинке развивают медицину",
+    "credit": "",
+    "sourceSize": [
+      1920,
+      1165
+    ],
+    "size": [
+      1920,
+      1165
+    ],
+    "file": "topics/health/nearby.webp",
+    "dimensions": [
+      1920,
+      1165
+    ]
+  },
+  {
+    "key": "health/treatment",
+    "label": "Лечусь",
+    "section": "Здоровье и восстановление",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/v-stolichnoy-bolnitse-yugry-vnedrili-novyy-metod-lecheniya-pishchevoda/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/e57/bxaxr48s67qhcem0q11iqi62e812a5zj.jpg",
+    "title": "В столичной больнице Югры внедрили новый метод лечения пищевода",
+    "credit": "Департамент здравоохранения Ханты-Мансийского автономного округа – Югры",
+    "sourceSize": [
+      1920,
+      1150
+    ],
+    "size": [
+      1920,
+      1150
+    ],
+    "file": "topics/health/treatment.webp",
+    "dimensions": [
+      1920,
+      1150
+    ]
+  },
+  {
+    "key": "health/recovery",
+    "label": "Восстанавливаюсь после лечения",
+    "section": "Здоровье и восстановление",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/ya-zhe-neubivaemyy-kak-posle-dtp-vosstanovitsya-i-popast-k-kosmonavtam/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/be6/4askmfsos25406nfxwh9w255lu590z8o.jpg",
+    "title": "«Я же неубиваемый»: как после ДТП восстановиться и попасть к космонавтам",
+    "credit": "Личный архив Сергея Лавренова",
+    "sourceSize": [
+      1920,
+      1277
+    ],
+    "size": [
+      1920,
+      1277
+    ],
+    "file": "topics/health/recovery.webp",
+    "dimensions": [
+      1920,
+      1277
+    ]
+  },
+  {
+    "key": "health/support",
+    "label": "Ищу помощь при зависимости",
+    "section": "Здоровье и восстановление",
+    "page": "https://xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/news/trezvyy-vybor-kak-v-rossii-pomogayut-tem-kto-reshil-otkazatsya-ot-alkogolya/",
+    "asset": "https://cdn.xn--80aapampemcchfmo7a3c9ehj.xn--p1ai/upload/iblock/0d0/ivg5edme6o8knbxet51zppuybdmk47h3.jpg",
+    "title": "Трезвый выбор: как в России помогают тем, кто решил отказаться от алкоголя",
+    "credit": "Александр Щербак/ТАСС",
+    "sourceSize": [
+      1920,
+      1104
+    ],
+    "size": [
+      1920,
+      1104
+    ],
+    "file": "topics/health/support.webp",
+    "dimensions": [
+      1920,
+      1104
+    ]
+  }
+]
