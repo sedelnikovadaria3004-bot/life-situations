@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта выбранного города</title>
+<link rel="stylesheet" href="leaflet.css">
+<style>
+html,body,#map{height:100%;margin:0}body{font-family:Arial,sans-serif}
+.pin{box-sizing:border-box;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#161616;width:28px;height:28px;border:2px solid white;box-shadow:0 2px 6px #0004}
+.pin::after{content:"";position:absolute;background:white;border-radius:50%;width:9px;height:9px;top:8px;left:8px}
+#map-status{position:absolute;z-index:500;left:50%;top:9px;transform:translateX(-50%);padding:5px 12px;border-radius:10px;background:white;font-size:13px}
+.leaflet-control-attribution{font-size:10px}
+</style></head>
+<body><div id="map" aria-label="Интерактивная карта"></div><div id="map-status" role="status" hidden></div>
+<script src="leaflet.js"></script><script src="location-map.js"></script></body></html>
