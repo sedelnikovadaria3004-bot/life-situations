@@ -511,23 +511,9 @@ body[data-page="hub"] .hero { min-height: 100vh; min-height: 100svh; }
 }
 .pinned-topics.is-visible { visibility: visible; pointer-events: auto; }
 .pinned-topics > .container { position: relative; }
-.pinned-topics .theme-links { flex-wrap: nowrap; overflow: hidden; }
-.pinned-topics .theme-links .chip { flex: none; white-space: nowrap; }
-.pinned-topics .pinned-toggle { display: none; }
-.pinned-topics.compact .pinned-toggle {
-  display: inline-flex; gap: 12px; max-width: 100%; background: var(--black); color: white;
+.pinned-topics .theme-links {
+  flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+  align-items: center; padding: 3px; margin: -3px;
+  scrollbar-width: thin;
 }
-.pinned-toggle::after {
-  content: ''; width: 7px; height: 7px; flex: none; border: solid currentColor;
-  border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg);
-}
-.pinned-toggle[aria-expanded=true]::after { transform: translateY(2px) rotate(225deg); }
-.pinned-topics.compact .theme-links { display: none; }
-.pinned-topics.compact .pinned-toggle[aria-expanded=true] + nav {
-  display: flex; flex-direction: column; flex-wrap: nowrap; position: absolute;
-  top: calc(100% + 8px); left: var(--gutter); right: var(--gutter);
-  width: max-content; max-width: calc(100% - 2 * var(--gutter)); padding: 8px;
-  border-radius: 12px; background: var(--paper); box-shadow: 0 4px 18px #0002;
-  max-height: 65dvh; overflow-y: auto;
-}
-.pinned-topics.compact .theme-links .chip { white-space: normal; }
+.pinned-topics .theme-links .chip { flex: none; white-space: nowrap; max-width: none; }

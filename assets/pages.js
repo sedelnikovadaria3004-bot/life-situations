@@ -186,37 +186,19 @@ function setupPinnedTopics() {
   const topics = main.querySelector('#tasks');
   const bar = document.createElement('div');
   bar.className = 'pinned-topics';
-  bar.innerHTML = '<div class="container"><button type="button" class="chip pinned-toggle" aria-expanded="false" aria-controls="pinned-choices"></button></div>';
+  const container = document.createElement('div');
+  container.className = 'container';
   const choices = topics.cloneNode(true);
   choices.id = 'pinned-choices';
-  bar.firstElementChild.append(choices);
+  container.append(choices);
+  bar.append(container);
   topics.closest('header').after(bar);
-  const toggle = bar.querySelector('button');
-  const mobile = matchMedia('(max-width: 760px)');
-  function close() { toggle.setAttribute('aria-expanded', 'false'); }
   function position() {
-    const visible = topics.getBoundingClientRect().bottom <= bar.offsetHeight;
-    bar.classList.toggle('is-visible', visible);
-    if (!visible) close();
+    bar.classList.toggle('is-visible', topics.getBoundingClientRect().bottom <= bar.offsetHeight);
   }
-  function layout() {
-    // Measure the unfolded row even when the compact menu is closed.
-    bar.classList.remove('compact');
-    const wraps = choices.scrollWidth > choices.clientWidth + 1;
-    bar.classList.toggle('compact', mobile.matches || wraps);
-    close();
-    position();
-  }
-  toggle.onclick = () => toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('click', e => { if (!bar.contains(e.target)) close(); });
-  bar.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { close(); toggle.focus(); }
-  });
-  bar.addEventListener('focusout', e => { if (!bar.contains(e.relatedTarget)) close(); });
   window.addEventListener('scroll', position, {passive:true});
-  window.addEventListener('resize', layout);
-  document.fonts.ready.then(layout);
-  layout();
+  window.addEventListener('resize', position);
+  position();
 }
 function hero(data) {
   const cta = page === 'hub' ? '<div class="hero-bottom">'+link('Все возможности',url('catalog'),'button white')+'</div>' : '';
@@ -317,12 +299,14 @@ function displayTheme(task) {
   const nav = document.getElementById('tasks');
   const hero = nav.closest('.hero');
   const pinned = main.querySelector('.pinned-topics');
-  pinned.querySelector('button').textContent = task?.title || 'Все темы';
   for (const chip of main.querySelectorAll('[data-task]')) {
     chip.href = themeHref(chip.dataset.task);
     if (chip.dataset.task === key) chip.setAttribute('aria-current','page');
     else chip.removeAttribute('aria-current');
   }
+  const row = pinned.querySelector('nav');
+  const current = row.querySelector('[aria-current]');
+  row.scrollLeft += current.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - current.offsetWidth) / 2;
   if (hero.dataset.topic === key) return;
   hero.dataset.topic = key;
   switchHeroMedia(hero, task);
@@ -848,7 +832,6 @@ document.addEventListener('click',ev=>{
  const a=ev.target.closest('[data-task]');if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0)return;
  ev.preventDefault();const u=new URL(a.href);if(params().has('region'))u.searchParams.set('region',regionSlugs[region]||'all');if(u.href!==location.href)history.pushState(null,'',u);taskView();
  const bar = main.querySelector('.pinned-topics');
- bar.querySelector('button').setAttribute('aria-expanded', 'false');
  const results = document.getElementById('screen');
  results.tabIndex = -1;
  results.focus({preventScroll:true});
