@@ -182,6 +182,42 @@ function themeNavigation() {
     '<a class="chip" href="'+esc(themeHref(theme.key))+'" data-task="'+esc(theme.key)+'" aria-controls="screen">'+esc(theme.title)+'</a>');
   return '<div class="theme-dock container"><nav id="tasks" class="theme-links" aria-label="Темы сценария">'+links.join('')+'</nav></div>';
 }
+function setupPinnedTopics() {
+  const topics = main.querySelector('#tasks');
+  const bar = document.createElement('div');
+  bar.className = 'pinned-topics';
+  bar.innerHTML = '<div class="container"><button type="button" class="chip pinned-toggle" aria-expanded="false" aria-controls="pinned-choices"></button></div>';
+  const choices = topics.cloneNode(true);
+  choices.id = 'pinned-choices';
+  bar.firstElementChild.append(choices);
+  topics.closest('header').after(bar);
+  const toggle = bar.querySelector('button');
+  const mobile = matchMedia('(max-width: 760px)');
+  function close() { toggle.setAttribute('aria-expanded', 'false'); }
+  function position() {
+    const visible = topics.getBoundingClientRect().bottom <= bar.offsetHeight;
+    bar.classList.toggle('is-visible', visible);
+    if (!visible) close();
+  }
+  function layout() {
+    // Measure the unfolded row even when the compact menu is closed.
+    bar.classList.remove('compact');
+    const wraps = choices.scrollWidth > choices.clientWidth + 1;
+    bar.classList.toggle('compact', mobile.matches || wraps);
+    close();
+    position();
+  }
+  toggle.onclick = () => toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', e => { if (!bar.contains(e.target)) close(); });
+  bar.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { close(); toggle.focus(); }
+  });
+  bar.addEventListener('focusout', e => { if (!bar.contains(e.relatedTarget)) close(); });
+  window.addEventListener('scroll', position, {passive:true});
+  window.addEventListener('resize', layout);
+  document.fonts.ready.then(layout);
+  layout();
+}
 function hero(data) {
   const cta = page === 'hub' ? '<div class="hero-bottom">'+link('Все возможности',url('catalog'),'button white')+'</div>' : '';
   const poster = media(page === 'hub' && matchMedia('(max-width: 760px) and (orientation: portrait)').matches ? 'hub-mobile' : page);
@@ -280,7 +316,9 @@ function displayTheme(task) {
   const key = task?.key || '';
   const nav = document.getElementById('tasks');
   const hero = nav.closest('.hero');
-  for (const chip of nav.children) {
+  const pinned = main.querySelector('.pinned-topics');
+  pinned.querySelector('button').textContent = task?.title || 'Все темы';
+  for (const chip of main.querySelectorAll('[data-task]')) {
     chip.href = themeHref(chip.dataset.task);
     if (chip.dataset.task === key) chip.setAttribute('aria-current','page');
     else chip.removeAttribute('aria-current');
@@ -495,7 +533,7 @@ function taskView(){
 }
 function section(){
  main.innerHTML=hero(area)+'<div class="content container">'+(page==='health'?'<aside class="health-note">При угрозе жизни звоните сразу. <a href="tel:103">Позвонить 103</a><a href="tel:112">Позвонить 112</a></aside>':'')+'<section class="section" id="screen" aria-label="Возможности сценария"></section></div>';
- taskView();startVideo();
+ setupPinnedTopics();taskView();startVideo();
 }
 function updateBar(){
  const bar=document.querySelector('#region-top');
@@ -808,7 +846,13 @@ dialog.insertAdjacentHTML('beforebegin', `<button class="assistant-launch" id="a
 document.querySelector('#ask-assistant').onclick=e=>assistant(e.currentTarget);
 document.addEventListener('click',ev=>{
  const a=ev.target.closest('[data-task]');if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0)return;
- ev.preventDefault();const u=new URL(a.href);if(params().has('region'))u.searchParams.set('region',regionSlugs[region]||'all');if(u.href!==location.href)history.pushState(null,'',u);taskView();document.querySelector('#tasks [aria-current="page"]').focus({preventScroll:true});
+ ev.preventDefault();const u=new URL(a.href);if(params().has('region'))u.searchParams.set('region',regionSlugs[region]||'all');if(u.href!==location.href)history.pushState(null,'',u);taskView();
+ const bar = main.querySelector('.pinned-topics');
+ bar.querySelector('button').setAttribute('aria-expanded', 'false');
+ const results = document.getElementById('screen');
+ results.tabIndex = -1;
+ results.focus({preventScroll:true});
+ window.scrollTo({top:window.scrollY + results.getBoundingClientRect().top - bar.offsetHeight - 12, behavior:reducedScroll()});
 });
 window.addEventListener('popstate',()=>{if(dialog.open)dialog.close();if(params().has('region'))region=regionFrom(params().get('region'));updateBar()});
 window.addEventListener('pageshow',ev=>{if(ev.persisted){try{region=regionFrom(localStorage.getItem('situations-region'))}catch{}if(params().has('region'))region=regionFrom(params().get('region'));updateBar()}});
