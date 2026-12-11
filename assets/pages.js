@@ -200,9 +200,11 @@ function setupPinnedTopics() {
   position();
 }
 function hero(data) {
+  const plainTitle = esc(data.title);
+  const title = page === 'hub' ? plainTitle.replace(/сценарии$/u, '<span class="hero-accent">$&</span>') : plainTitle;
   const cta = page === 'hub' ? '<div class="hero-bottom">'+link('Все возможности',url('catalog'),'button white')+'</div>' : '';
   const poster = media(page === 'hub' && matchMedia('(max-width: 760px) and (orientation: portrait)').matches ? 'hub-mobile' : page);
-  return '<header class="hero'+(area?' scenario-hero':'')+'"><div class="heromedia" aria-hidden="true"><img src="'+poster+'" alt="" fetchpriority="high"><video id="film" playsinline muted loop preload="none" poster="'+poster+'"></video></div><div class="veil"></div><div class="hero-top container">'+partnerLogos()+navigation()+'</div><div class="hero-text container"><h1>'+esc(data.title)+'</h1><p>'+esc(data.intro)+'</p>'+cta+'</div>'+(area?themeNavigation():'')+'</header>';
+  return '<header class="hero'+(area?' scenario-hero':'')+'"><div class="heromedia" aria-hidden="true"><img src="'+poster+'" alt="" fetchpriority="high"><video id="film" playsinline muted loop preload="none" poster="'+poster+'"></video></div><div class="veil"></div><div class="hero-top container">'+partnerLogos()+navigation()+'</div><div class="hero-text container"><h1>'+title+'</h1><p>'+esc(data.intro)+'</p>'+cta+'</div>'+(area?themeNavigation():'')+'</header>';
 }
 function startVideo() {
   const video = document.querySelector('#film');
