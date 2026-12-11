@@ -517,3 +517,35 @@ body[data-page="hub"] .hero { min-height: 100vh; min-height: 100svh; }
   scrollbar-width: thin;
 }
 .pinned-topics .theme-links .chip { flex: none; white-space: nowrap; max-width: none; }
+
+@media (max-width: 750px) {
+  /* Scale the visible artwork: the transparent margins differ in the 400px source canvases. */
+  img[src*="work-tile.webp"] { --mobile-art-width: 103px; }
+  img[src*="community-tile.webp"] { --mobile-art-width: 119px; }
+  img[src*="education-tile.webp"] { --mobile-art-width: 91px; }
+  img[src*="sport-tile.webp"] { --mobile-art-width: 90px; }
+  img[src*="family-tile.webp"] { --mobile-art-width: 141px; }
+  img[src*="business-tile.webp"] { --mobile-art-width: 130px; }
+  img[src*="older-age-tile.webp"] { --mobile-art-width: 120px; }
+  img[src*="health-tile.webp"] { --mobile-art-width: 104px; }
+  img[src*="help-state.webp"] { --mobile-art-width: 119px; }
+  img[src*="help-avito.webp"] { --mobile-art-width: 122px; }
+  img[src*="help-promo.webp"] { --mobile-art-width: 104px; }
+
+  #topics .topic img, .facet-theme .filter-tile img,
+  .help-picture img, .facet-source .help-picture img {
+    width: var(--mobile-art-width);
+    max-width: none;
+    height: auto;
+  }
+  #topics .topic img, .facet-theme .filter-tile img {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+  }
+  #topics .topic h3 { max-width: 100%; }
+  #topics .topic { padding-right: 100px; }
+  .facet-theme .tile-grid, #topics .topics { grid-auto-rows: 1fr; }
+  .facet-theme .filter-tile { position: relative; padding-bottom: 82px; }
+  .help-picture { overflow: hidden; }
+}
