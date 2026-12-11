@@ -89,7 +89,7 @@ for(const [k,a] of entries)for(const t of a.tasks)for(const c of t.cards){
   if(!catalog.has(signature))catalog.set(signature,[]);
   catalog.get(signature).push({...c,where});
 }
-function partnerLogos(){return '<div class="partners"><a href="https://www.avito.ru/avito-care" target="_blank" rel="noopener noreferrer" aria-label="Авито — Я помогаю"><img class="avito" alt="Авито" src="'+media('avito')+'"></a><span class="partner-divider" aria-hidden="true"></span><a href="https://национальныепроекты.рф/" target="_blank" rel="noopener noreferrer" aria-label="Национальные проекты России"><img class="national" alt="Национальные проекты России" src="'+media('projects')+'"></a></div>'}
+function partnerLogos(){return '<div class="partners"><a href="https://www.avito.ru/avito-care" target="_blank" rel="noopener noreferrer" aria-label="Авито — Я помогаю"><img class="avito" width="300" height="66" alt="Авито" src="'+media('avito')+'"></a><span class="partner-divider" aria-hidden="true"></span><a href="https://национальныепроекты.рф/" target="_blank" rel="noopener noreferrer" aria-label="Национальные проекты России"><img class="national" width="496" height="344" alt="Национальные проекты России" src="'+media('projects')+'"></a></div>'}
 function navigation(){return '<div class="nav-group">'+(page!=='hub'?link('На главную проекта',url(),'navlink'):'')+((page!=='hub'&&page!=='catalog'&&page!=='search')?link('Все возможности',url('catalog'),'navlink'):'')+(area?btn(region||'Выбрать регион','region','id="hero-region"','navlink'):'')+'</div>'}
 const inCatalog = page === 'catalog' || page === 'search';
 function toolbarIcon(key, label) {
@@ -330,6 +330,8 @@ function home(){
 let opener = null;
 const modalTrail = [];
 function show(title, html, from, type = '') {
+ const chat = document.getElementById('assistant-panel');
+ if (chat?.open) chat.close();
  const nested = dialog.open && from && dialog.contains(from);
  if (nested) {
    const content = document.createDocumentFragment();
@@ -813,7 +815,6 @@ const intents=[
  [/спорт.*ребен|секци.*ребен|ребен.*спорт/,'sport','kids-activities'],[/диспансер|обследован/,'health','checkups'],
  [businessStart,'business','start'],[/оборудован|лизинг/,'business','equipment'],[/уход.*близк|организовать уход/,'older-age','care']
 ];
-let dialogTasks=[];
 function suggestions(query,scope){
  const q=clean(query);
  if(businessStart.test(q))return [{k:'business',t:LIFE.areas.business.tasks.find(t=>t.key==='start'),score:24}];
@@ -824,13 +825,90 @@ function suggestions(query,scope){
  }}
  return tasks.filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,4)
 }
-function assistant(from){
- show('Не знаете, с чего начать?','<form id="assistant-form"><label class="field">С чем вам помочь?<input name="request" required maxlength="250" placeholder="Например, ищу подработку по вечерам"></label><div class="actions"><button class="action primary">Подобрать тему</button></div></form><div id="answer" aria-live="polite"></div>',from);
- const f=modalBody.querySelector('form');f.request.focus();const target=modalBody.querySelector('#answer');
- f.onsubmit=ev=>{ev.preventDefault();if(!f.request.value.trim())return;dialogTasks=suggestions(f.request.value,area?page:'');if(!dialogTasks.length&&area)dialogTasks=suggestions(f.request.value,'');
- if(dialogTasks.length){target.innerHTML='<p>Какая тема вам ближе?</p><div class="suggestions">'+dialogTasks.map((x,i)=>btn(x.t.title,'suggest','data-i="'+i+'"')).join('')+'</div>'}
- else{target.innerHTML='<p>Уточните, в какой сфере нужна помощь.</p><div class="suggestions">'+entries.map(([key,a])=>btn(a.label,'assistant-area','data-area="'+key+'"')).join('')+'</div>'}};
+function initializeAssistant() {
+ const launcher = document.getElementById('ask-assistant');
+ const panel = document.getElementById('assistant-panel');
+ const conversation = panel.querySelector('.assistant-history');
+ const form = panel.querySelector('form');
+ const field = form.elements.request;
+ const close = panel.querySelector('.assistant-close');
+ const choices = area ? area.tasks.slice(0, 4).map(t => ({k: page, t})) :
+   [['work','part-time'], ['community','recycling'], ['family','benefits'], ['business','start']]
+     .map(([k, key]) => ({k, t: LIFE.areas[k].tasks.find(t => t.key === key)})).filter(x => x.t);
+
+ function themeChoices(matches) {
+   return '<div class="assistant-choices">' + matches.map(({k,t}) =>
+     '<button type="button" class="action" data-assistant-area="'+esc(k)+'" data-assistant-topic="'+esc(t.key)+'">'+esc(t.title)+'</button>'
+   ).join('') + '</div>';
+ }
+ function reply(request, html) {
+   conversation.insertAdjacentHTML('beforeend', '<div class="assistant-question">'+esc(request)+'</div><div class="assistant-response">'+html+'</div>');
+   conversation.lastElementChild.scrollIntoView({block:'nearest'});
+ }
+ function updateViewport() {
+   const v = window.visualViewport;
+   if (!v || !panel.open) return;
+   panel.style.setProperty('--assistant-view-height', v.height+'px');
+   panel.style.setProperty('--assistant-bottom-gap', Math.max(0, window.innerHeight - v.offsetTop - v.height)+'px');
+ }
+ conversation.insertAdjacentHTML('beforeend', themeChoices(choices));
+ launcher.onclick = () => {
+   if (panel.open) return;
+   panel.show();
+   launcher.hidden = true;
+   launcher.setAttribute('aria-expanded','true');
+   updateViewport();
+   close.focus({preventScroll:true});
+ };
+ panel.addEventListener('close', () => {
+   launcher.hidden = false;
+   launcher.setAttribute('aria-expanded','false');
+ });
+ close.onclick = () => {
+   panel.close();
+   launcher.hidden = false;
+   launcher.focus({preventScroll:true});
+ };
+ document.addEventListener('keydown', e => {
+   if (e.key === 'Escape' && panel.open && !dialog.open) {
+     e.preventDefault();
+     close.click();
+   }
+ });
+ window.visualViewport?.addEventListener('resize', updateViewport);
+ window.visualViewport?.addEventListener('scroll', updateViewport);
+ conversation.addEventListener('click', e => {
+   const chip = e.target.closest('[data-assistant-area]');
+   if (!chip) return;
+   const k = chip.dataset.assistantArea;
+   const selected = LIFE.areas[k];
+   const topic = selected.tasks.find(t => t.key === chip.dataset.assistantTopic);
+   if (topic) {
+     reply(topic.title, '<p>'+esc(topic.description)+'</p>'+link('Открыть тему', url(k, {tab:topic.key, region:params().get('region')}), 'button primary'));
+   } else {
+     reply(selected.label, '<p>Какая тема вам ближе?</p>'+themeChoices(selected.tasks.map(t => ({k,t}))));
+   }
+ });
+ form.onsubmit = e => {
+   e.preventDefault();
+   const query = field.value.trim();
+   if (!query) { field.focus(); return; }
+   let matches = suggestions(query, area ? page : '');
+   if (!matches.length && area) matches = suggestions(query, '');
+   const result = matches.length ? '<p>Какая тема вам ближе?</p>'+themeChoices(matches) :
+     '<p>Выберите сценарий, чтобы уточнить тему.</p><div class="assistant-choices">'+entries.map(([k,a]) =>
+       '<button type="button" class="action" data-assistant-area="'+esc(k)+'">'+esc(a.label)+'</button>').join('')+'</div>';
+   field.value = '';
+   reply(query, result);
+ };
+ field.onkeydown = e => {
+   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+     e.preventDefault();
+     form.requestSubmit();
+   }
+ };
 }
+
 function act(ev){
  const n=ev.target.closest('[data-do]');if(!n)return;
  const key=n.dataset.do,c=localOffer(index.get(n.dataset.id)),i=Number(n.dataset.i);
@@ -858,17 +936,27 @@ function act(ev){
   case 'city-search':marketSearch(c,n);break;
   case 'rent':rentDialog(c,n);break;
   case 'reset':resetFilters();break;
-  case 'suggest':{const x=dialogTasks[i];const node=document.querySelector('#answer');node.innerHTML='<h3>'+esc(x.t.title)+'</h3><p>'+esc(x.t.description)+'</p>'+link('Открыть тему',url(x.k,{tab:x.t.key}),'button primary');break}
-  case 'assistant-area':{const k=n.dataset.area;dialogTasks=LIFE.areas[k].tasks.map(t=>({k,t}));document.querySelector('#answer').innerHTML='<p>Что для вас сейчас актуально?</p><div class="suggestions">'+dialogTasks.map((x,j)=>btn(x.t.title,'suggest','data-i="'+j+'"')).join('')+'</div>';break}
+
  }
 }
 document.addEventListener('click',act);
-dialog.insertAdjacentHTML('beforebegin', `<button class="assistant-launch" id="ask-assistant" type="button" aria-label="Спросить помощника" aria-haspopup="dialog" aria-controls="dialog" title="Спросить помощника">
+dialog.insertAdjacentHTML('beforebegin', `<button class="assistant-launch" id="ask-assistant" type="button" aria-label="Спросить помощника" aria-haspopup="dialog" aria-controls="assistant-panel" aria-expanded="false" title="Спросить помощника">
   <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
     <path d="M7.3 23.2c-2.4-2-3.8-4.9-3.8-8.1C3.5 9.1 8.9 4.5 16 4.5s12.5 4.6 12.5 10.6S23.2 25.8 16 25.8h-1.6l-6.1 3.4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
-</button>`);
-document.querySelector('#ask-assistant').onclick=e=>assistant(e.currentTarget);
+</button>
+<dialog id="assistant-panel" class="assistant-panel" aria-labelledby="assistant-title">
+  <header class="assistant-head"><h2 id="assistant-title">Помощник по сценариям</h2><button class="assistant-close" type="button" autofocus aria-label="Закрыть помощник">×</button></header>
+  <div class="assistant-history" role="log" aria-label="Переписка" aria-live="polite">
+    <div class="assistant-day">Сегодня</div><h3>С чем вам помочь?</h3>
+    <p>Напишите свой вопрос или выберите тему.</p>
+  </div>
+  <form class="assistant-compose"><label class="sr" for="assistant-request">Ваш вопрос</label>
+    <textarea id="assistant-request" name="request" required maxlength="250" placeholder="Например, ищу подработку по вечерам"></textarea>
+    <button class="action primary" type="submit">Отправить</button>
+  </form>
+</dialog>`);
+initializeAssistant();
 document.addEventListener('click',ev=>{
  const a=ev.target.closest('[data-task]');if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||ev.button!==0)return;
  ev.preventDefault();const u=new URL(a.href);if(params().has('region'))u.searchParams.set('region',regionSlugs[region]||'all');if(u.href!==location.href)history.pushState(null,'',u);taskView();
