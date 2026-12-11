@@ -696,11 +696,12 @@ function catalogCards({theme, source, q}, place=region) {
  return cards;
 }
 function catalogPicker(key, label, all, options) {
- const choices = [['', all], ...options].map(([value, name]) =>
-   '<option value="'+esc(value)+'">'+esc(name)+'</option>').join('');
- return '<label class="catalog-picker"><span class="sr">'+esc(label)+'</span>'+
-   '<select data-picker="'+key+'" aria-controls="results">'+choices+'</select>'+
-   '<span class="picker-value" aria-hidden="true"></span></label>';
+ const id='catalog-menu-'+key;
+ const choices=[['', all], ...options].map(([value,name],i)=>
+   '<li role="option" aria-selected="false" id="'+id+'-'+i+'" data-value="'+esc(value)+'">'+esc(name)+'</li>').join('');
+ return '<div class="catalog-picker"><button type="button" class="catalog-picker-trigger" role="combobox" data-picker="'+key+
+   '" data-label="'+esc(label)+'" aria-haspopup="listbox" aria-expanded="false" aria-controls="'+id+'"><span class="picker-value">'+esc(all)+'</span></button>'+
+   '<ul class="catalog-menu" role="listbox" aria-label="'+esc(label)+'" id="'+id+'" popover="manual" hidden>'+choices+'</ul></div>';
 }
 function catalogPickerBar() {
  return '<div class="catalog-pickers" role="group" aria-label="Фильтры возможностей">'+
@@ -719,19 +720,108 @@ function measureCatalogBars() {
  body.style.setProperty('--pickers-height', body.querySelector('.catalog-pickers').offsetHeight+'px');
 }
 function wireCatalogPickers() {
- const body = main.querySelector('.catalog-body');
+ const bar = main.querySelector('.catalog-pickers');
  const search = main.querySelector('.search-band');
- const bar = body.querySelector('.catalog-pickers');
- const observer = new ResizeObserver(measureCatalogBars);
+ let trigger = null;
+ let menu = null;
+ let current = null;
+ let prefix = '';
+ let lastKeyTime = 0;
+
+ function close() {
+   if (!trigger) return;
+   trigger.setAttribute('aria-expanded','false');
+   trigger.removeAttribute('aria-activedescendant');
+   if (menu.hidePopover) menu.hidePopover();
+   menu.hidden = true;
+   current?.classList.remove('is-current');
+   trigger = menu = current = null;
+   prefix = '';
+ }
+ function position() {
+   if (!trigger) return;
+   const box = trigger.getBoundingClientRect();
+   const edge = 8, gap = 6;
+   const viewport = document.documentElement.clientWidth;
+   const height = window.innerHeight;
+   const below = height - box.bottom - gap - edge;
+   const above = box.top - gap - edge;
+   const upward = below < Math.min(menu.scrollHeight, 240) && above > below;
+   menu.style.maxHeight = Math.max(44, upward ? above : below)+'px';
+   menu.style.minWidth = Math.min(box.width,viewport-2*edge)+'px';
+   menu.style.left = Math.max(edge,Math.min(box.left,viewport-menu.offsetWidth-edge))+'px';
+   menu.style.top = (upward ? box.top-gap-menu.offsetHeight : box.bottom+gap)+'px';
+ }
+ function highlight(option) {
+   current?.classList.remove('is-current');
+   current = option;
+   current.classList.add('is-current');
+   trigger.setAttribute('aria-activedescendant',current.id);
+   const r=current.getBoundingClientRect(), bounds=menu.getBoundingClientRect();
+   if (r.top<bounds.top) menu.scrollTop+=r.top-bounds.top;
+   if (r.bottom>bounds.bottom) menu.scrollTop+=r.bottom-bounds.bottom;
+ }
+ function open(button) {
+   close();
+   trigger=button;
+   menu=document.getElementById(button.getAttribute('aria-controls'));
+   menu.hidden=false;
+   menu.showPopover?.();
+   trigger.setAttribute('aria-expanded','true');
+   position();
+   highlight(menu.querySelector('[aria-selected="true"]'));
+ }
+ function choose(option) {
+   const key=trigger.dataset.picker;
+   close();
+   setCatalogFilter(key,option.dataset.value);
+   showCatalogResults();
+ }
+ // Keep focus on the combobox until the option's click commits the selection.
+ bar.addEventListener('mousedown', event => {
+   if (event.button===0 && menu?.contains(event.target)) event.preventDefault();
+ });
+ bar.addEventListener('click', event => {
+   const option=event.target.closest('[role=option]');
+   const button=event.target.closest('[data-picker]');
+   if (option && menu?.contains(option)) choose(option);
+   else if (button) { if (button===trigger) close(); else open(button); }
+ });
+ bar.addEventListener('keydown', event => {
+   const button=event.target.closest('[data-picker]');
+   if (!button || event.altKey || event.ctrlKey || event.metaKey) return;
+   const key=event.key;
+   if (key==='Tab') { close(); return; }
+   if (key==='Escape') { if(trigger){event.preventDefault();close();} return; }
+   if (key==='Enter' || key===' ') {
+     event.preventDefault();
+     if (trigger===button) choose(current); else open(button);
+     return;
+   }
+   const navigation=['ArrowDown','ArrowUp','Home','End'].includes(key);
+   if (!navigation && key.length!==1) return;
+   event.preventDefault();
+   const wasOpen=trigger===button;
+   if (!wasOpen) open(button);
+   const opts=[...menu.children];
+   if (!navigation) {
+     const now=Date.now();
+     prefix=(now-lastKeyTime<700?prefix:'')+key.toLocaleLowerCase('ru');
+     lastKeyTime=now;
+     const found=opts.find(o=>o.textContent.toLocaleLowerCase('ru').startsWith(prefix));
+     if(found)highlight(found);
+   } else if (key==='Home') highlight(opts[0]);
+   else if (key==='End') highlight(opts.at(-1));
+   else if (wasOpen) highlight(opts[Math.max(0,Math.min(opts.length-1,opts.indexOf(current)+(key==='ArrowDown'?1:-1)))]);
+ });
+ document.addEventListener('pointerdown', e => { if (menu && !menu.contains(e.target) && !trigger.contains(e.target)) close(); });
+ document.addEventListener('focusin', e => { if (trigger && e.target!==trigger && !menu.contains(e.target)) close(); });
+ window.addEventListener('scroll',position,{passive:true});
+ window.addEventListener('resize',position);
+ const observer = new ResizeObserver(()=>{measureCatalogBars();position();});
  observer.observe(search);
  observer.observe(bar);
  measureCatalogBars();
- bar.onchange = event => {
-   const picker = event.target.closest('select[data-picker]');
-   if (!picker) return;
-   setCatalogFilter(picker.dataset.picker, picker.value);
-   showCatalogResults();
- };
 }
 function setCatalogFilter(key,value) {
  const u=new URL(location.href);
@@ -752,9 +842,16 @@ function filterResults(){
      tile.setAttribute('aria-label',kinds[tile.dataset.value]+'. '+action);
    }
  }
- for (const picker of main.querySelectorAll('select[data-picker]')) {
-   picker.value = filters[picker.dataset.picker];
-   picker.nextElementSibling.textContent = picker.selectedOptions[0].textContent;
+ for (const picker of main.querySelectorAll('button[data-picker]')) {
+   const list=document.getElementById(picker.getAttribute('aria-controls'));
+   for(const option of list.children){
+     const chosen=option.dataset.value===filters[picker.dataset.picker];
+     option.setAttribute('aria-selected',String(chosen));
+     if(chosen){
+       picker.firstElementChild.textContent=option.textContent;
+       picker.setAttribute('aria-label',picker.dataset.label+' — '+option.textContent);
+     }
+   }
  }
  const result=document.querySelector('#results');
  result.innerHTML='<div class="results-info"><span id="results-count" role="status" tabindex="-1">'+
