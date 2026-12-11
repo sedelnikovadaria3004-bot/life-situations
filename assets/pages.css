@@ -637,3 +637,50 @@ button.action, a.button, .blue-action, .help-cta { text-align: center; }
   .guide.help-card .actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
   .help-card .actions > *, .help-card .help-cta { width: 100%; text-align: center; }
 }
+
+.catalog-pickers {
+  position: sticky;
+  top: var(--search-height);
+  z-index: 4;
+  display: flex;
+  gap: 8px;
+  padding-block: 8px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.catalog-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 0;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.catalog-picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.catalog-picker:focus-within { outline: 2px solid var(--ds-theme-ru-border-focused); }
+.picker-value { padding: 8px 34px 8px 12px; font-size: 15px; line-height: 20px; }
+.catalog-picker::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+  pointer-events: none;
+}
+.catalog-body #results { min-height: calc(100svh - var(--search-height) - var(--pickers-height)); }
+.catalog-body #results-count { scroll-margin-top: calc(var(--search-height) + var(--pickers-height) + 12px); }
+@media (max-width: 650px) {
+  .catalog-pickers { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 6px; }
+  .picker-value { font-size: 14px; line-height: 18px; overflow-wrap: anywhere; }
+}

@@ -134,8 +134,7 @@ function wireSearch(){
    if(field.value){recent=[...new Set([field.value,...recent])].slice(0,6);
      try{sessionStorage.setItem('scenario-searches',JSON.stringify(recent))}catch{}}
    close();setCatalogFilter('q',field.value);
-   const count=main.querySelector('#results-count');
-   count.focus({preventScroll:true});count.scrollIntoView({block:'start',behavior:reducedScroll()});
+   showCatalogResults();
  }
  field.onfocus=open;
  field.onclick=()=>{if(list.hidden)open()};
@@ -692,6 +691,44 @@ function catalogCards({theme, source, q}, place=region) {
  }
  return cards;
 }
+function catalogPicker(key, label, all, options) {
+ const choices = [['', all], ...options].map(([value, name]) =>
+   '<option value="'+esc(value)+'">'+esc(name)+'</option>').join('');
+ return '<label class="catalog-picker"><span class="sr">'+esc(label)+'</span>'+
+   '<select data-picker="'+key+'" aria-controls="results">'+choices+'</select>'+
+   '<span class="picker-value" aria-hidden="true"></span></label>';
+}
+function catalogPickerBar() {
+ return '<div class="catalog-pickers" role="group" aria-label="Фильтры возможностей">'+
+   catalogPicker('theme','Жизненный сценарий','Все сценарии',entries.map(([key, area])=>[key,area.label]))+
+   catalogPicker('source','Вид помощи','Все виды помощи',Object.entries(kinds))+'</div>';
+}
+function showCatalogResults() {
+ const count = main.querySelector('#results-count');
+ measureCatalogBars();
+ count.focus({preventScroll:true});
+ count.scrollIntoView({block:'start',behavior:reducedScroll()});
+}
+function measureCatalogBars() {
+ const body = main.querySelector('.catalog-body');
+ body.style.setProperty('--search-height', main.querySelector('.search-band').offsetHeight+'px');
+ body.style.setProperty('--pickers-height', body.querySelector('.catalog-pickers').offsetHeight+'px');
+}
+function wireCatalogPickers() {
+ const body = main.querySelector('.catalog-body');
+ const search = main.querySelector('.search-band');
+ const bar = body.querySelector('.catalog-pickers');
+ const observer = new ResizeObserver(measureCatalogBars);
+ observer.observe(search);
+ observer.observe(bar);
+ measureCatalogBars();
+ bar.onchange = event => {
+   const picker = event.target.closest('select[data-picker]');
+   if (!picker) return;
+   setCatalogFilter(picker.dataset.picker, picker.value);
+   showCatalogResults();
+ };
+}
 function setCatalogFilter(key,value) {
  const u=new URL(location.href);
  if(value)u.searchParams.set(key,value);else u.searchParams.delete(key);
@@ -710,6 +747,10 @@ function filterResults(){
      tile.querySelector('.help-cta').textContent=action;
      tile.setAttribute('aria-label',kinds[tile.dataset.value]+'. '+action);
    }
+ }
+ for (const picker of main.querySelectorAll('select[data-picker]')) {
+   picker.value = filters[picker.dataset.picker];
+   picker.nextElementSibling.textContent = picker.selectedOptions[0].textContent;
  }
  const result=document.querySelector('#results');
  result.innerHTML='<div class="results-info"><span id="results-count" role="status" tabindex="-1">'+
@@ -740,17 +781,15 @@ function catalogPage(first=true){
    main.innerHTML='<header class="catalog-top container">'+partnerLogos()+navigation()+'</header>'+searchToolbar()+
      '<div class="content container catalog-body"><h1>Все возможности</h1><div class="catalog-facets">'+
      catalogFacet('theme','Выберите жизненный сценарий')+
-     catalogFacet('source','Виды помощи')+'</div><div id="results"></div></div>';
+     catalogFacet('source','Виды помощи')+'</div>'+catalogPickerBar()+'<div id="results"></div></div>';
    wireSearch();
+   wireCatalogPickers();
    main.querySelector('.catalog-facets').onclick=e=>{
      const tile=e.target.closest('[data-facet]');
      if(tile){
        const value=tile.getAttribute('aria-pressed')==='true' ? '' : tile.dataset.value;
        setCatalogFilter(tile.dataset.facet,value);
-       if(tile.dataset.facet==='source' && value){
-         const count=main.querySelector('#results-count');
-         count.focus({preventScroll:true});count.scrollIntoView({block:'start',behavior:reducedScroll()});
-       }
+       showCatalogResults();
      }
    };
  }
