@@ -549,3 +549,91 @@ body[data-page="hub"] .hero { min-height: 100vh; min-height: 100svh; }
   .facet-theme .filter-tile { position: relative; padding-bottom: 82px; }
   .help-picture { overflow: hidden; }
 }
+
+/* Section headings, prose and navigation labels have distinct text roles. */
+h1, h2, h3, body[data-page="hub"] .hero h1 { font-weight: 700; }
+p, .topic h3, .facet-theme .filter-tile { font-weight: 400; }
+button.action, a.button, .blue-action, .help-cta { text-align: center; }
+
+@media (max-width: 750px) {
+  body[data-page="hub"] .hero {
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 0 24px 24px;
+    overflow: hidden;
+  }
+  body[data-page="hub"] .hero .hero-text {
+    flex: 1;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    position: relative;
+    padding-block: 36px 104px;
+    text-align: center;
+  }
+  body[data-page="hub"] .hero h1 {
+    font-size: 32px;
+    line-height: 36px;
+    letter-spacing: 0;
+    max-width: 14ch;
+    text-wrap: balance;
+  }
+  body[data-page="hub"] .hero-text > p {
+    margin: 12px auto 0;
+    max-width: 35ch;
+    font-size: 15px;
+    line-height: 22px;
+    text-wrap: balance;
+  }
+  body[data-page="hub"] .hero-bottom {
+    position: absolute;
+    inset: auto 20px max(24px, env(safe-area-inset-bottom)) 20px;
+    margin: 0;
+  }
+  body[data-page="hub"] .hero-bottom .button { width: 100%; }
+  body[data-page="hub"]:has(.hero-bottom) .assistant-launch { bottom: 86px; }
+  #topics .topics, .facet-theme .tile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 8px;
+  }
+  #topics .topic, .facet-theme .filter-tile {
+    min-height: 122px;
+    padding: 12px 10px 76px;
+    border-radius: 16px;
+  }
+  #topics .topic h3, .facet-theme .filter-tile > span {
+    max-width: 100%;
+    padding: 0;
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 400;
+    text-align: left;
+    text-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .guide.help-card, .facet-source .help-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 20px 20px;
+    border-radius: 22px;
+    text-align: left;
+  }
+  .help-card .help-picture {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    width: auto;
+    height: 154px;
+    max-height: none;
+    margin: 0 -20px 12px;
+  }
+  .help-picture img, .facet-source .help-picture img { width: calc(var(--mobile-art-width) * 1.8); }
+  .help-card h3, .help-card strong { font-size: 21px; line-height: 26px; }
+  .help-card p, .help-copy { font-size: 15px; line-height: 22px; }
+  .guide.help-card .actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .help-card .actions > *, .help-card .help-cta { width: 100%; text-align: center; }
+}
