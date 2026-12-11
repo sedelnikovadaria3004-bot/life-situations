@@ -377,9 +377,15 @@ body[data-page="hub"] .hero { min-height: 100vh; min-height: 100svh; }
 }
 .theme-links .chip:hover { background: #e7e6e3; text-decoration: none; }
 .theme-links .chip[aria-current="page"] {
-  color: var(--black);
-  background: var(--ds-primitives-light-blue-blue300);
-  box-shadow: inset 0 0 0 1px var(--ds-primitives-light-blue-blue700);
+  color: var(--ds-theme-ru-components-button-text-accent-primary);
+  background: var(--ds-theme-ru-components-button-bg-accent-primary);
+  box-shadow: none;
+}
+.theme-links .chip[aria-current="page"]:hover {
+  background: var(--ds-theme-ru-components-button-bg-accent-primary-hover);
+}
+.theme-links .chip[aria-current="page"]:active {
+  background: var(--ds-theme-ru-components-button-bg-accent-primary-pressed);
 }
 
 #screen > .screen:first-child { margin-top: 0; }
